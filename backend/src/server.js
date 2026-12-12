@@ -3,6 +3,12 @@ dns.setServers(['1.1.1.1', '8.8.8.8']);
 
 require('dotenv').config();
 
+if (!process.env.JWT_SECRET ||
+    process.env.JWT_SECRET.length < 64) {
+
+    throw new Error('JWT_SECRET is missing or too short');
+}
+
 const app = require('./app');
 const connectDB = require('./config/db');
 
