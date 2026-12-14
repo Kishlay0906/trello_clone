@@ -50,4 +50,29 @@ const login = async (req, res, next) => {
 
 };
 
-module.exports = { register, login };
+const getMe = (req, res) => {
+
+    return res.status(200).json({
+        success: true,
+        data: req.user
+    });
+
+};
+
+const logout = (req, res) => {
+
+    res.clearCookie('token', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/'
+    });
+
+    return res.status(200).json({
+        success: true,
+        message: 'Logout successful'
+    });
+
+};
+
+module.exports = { register, login, getMe, logout };

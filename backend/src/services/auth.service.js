@@ -1,5 +1,5 @@
 const generateToken = require('../utils/generateToken');
-const User = require('../model/User');
+const User = require('../models/user');
 const bcrypt = require('bcrypt');
 
 const registerUser = async ({ name, email, password }) => {
