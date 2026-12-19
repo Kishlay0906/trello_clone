@@ -2,6 +2,8 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 
 const authRouter = require('./routes/auth.routes');
+const projectRouter = require('./routes/project.routes');
+
 const errorHandler = require('./middlewares/error.middleware');
 
 const app = express();
@@ -11,7 +13,7 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
-// Health check route
+// Health check
 
 app.get('/', (req, res) => {
     res.send('Server is running');
@@ -20,8 +22,9 @@ app.get('/', (req, res) => {
 // API routes
 
 app.use('/api/auth', authRouter);
+app.use('/api/projects', projectRouter);
 
-// Centralized error handler
+// Centralized error handling
 
 app.use(errorHandler);
 
